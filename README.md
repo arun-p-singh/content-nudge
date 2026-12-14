@@ -21,8 +21,16 @@ The idea comes from my Notion database of 100+ ideas, chosen at random, while sk
 
 ## How it works
 
-```
-Schedule Trigger → Notion (Get ideas) → Filter → Sort → Limit → Telegram → Notion (Update)
+```mermaid
+flowchart LR
+    A["⏰ Schedule Trigger<br/>7 PM daily"] --> B["📒 Notion<br/>Get ideas where Used = ☐"]
+    B --> C{"🔍 Filter<br/>Last Sent > 14 days ago<br/>or never sent?"}
+    C -- "yes" --> D["🔀 Sort<br/>Random shuffle"]
+    C -. "no: resting" .-> X(("skip"))
+    D --> E["☝️ Limit<br/>Keep 1"]
+    E --> F["📲 Telegram<br/>Send idea to me"]
+    F --> G["📒 Notion<br/>Set Last Sent = today"]
+    H(["👤 Me"]) -. "posted it → tick Used" .-> B
 ```
 
 | # | Node | What it does |
