@@ -14,7 +14,7 @@ I wanted two things:
 
 Every day at **7 PM**, I get a Telegram message:
 
-> 🎬 Aaj ka reel idea: *[an idea from my backlog]*
+> 🎬 Aaj ka reel idea: *[an idea from my backlog]*<br>
 > 📍 *[which page it's for]*
 
 The idea comes from my Notion database of 100+ ideas, chosen at random, while skipping anything I've already posted or seen recently.
@@ -22,7 +22,7 @@ The idea comes from my Notion database of 100+ ideas, chosen at random, while sk
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["⏰ Schedule Trigger<br/>7 PM daily"] --> B["📒 Notion<br/>Get ideas where Used = ☐"]
     B --> C{"🔍 Filter<br/>Last Sent > 14 days ago<br/>or never sent?"}
     C -- "yes" --> D["🔀 Sort<br/>Random shuffle"]
